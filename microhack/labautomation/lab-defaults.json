@@ -1,0 +1,11 @@
+{
+  "resourceGroupPrefix": "rg-catalyst-microhack",
+  "projectPrefix": "catalyst-mh",
+  "location": "westeurope",
+  "inventoryServers": 50,
+  "inventorySeed": 42,
+  "tags": {
+    "workload": "azure-catalyst-microhack",
+    "costCenter": "training"
+  }
+}

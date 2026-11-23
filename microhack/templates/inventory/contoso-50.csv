@@ -1,0 +1,51 @@
+*Server name,IP addresses,*Cores,*Memory (In MB),*OS name,OS version,OS architecture,Server type,Hypervisor,CPU utilization percentage,Memory utilization percentage,Network adapters,Network In throughput,Network Out throughput,Boot type,Number of disks,Storage in use (In GB),Disk 1 size (In GB),Disk 1 read throughput (MB per second),Disk 1 write throughput (MB per second),Disk 1 read ops (operations per second),Disk 1 write ops (operations per second),Disk 2 size (In GB),Disk 2 read throughput (MB per second),Disk 2 write throughput (MB per second),Disk 2 read ops (operations per second),Disk 2 write ops (operations per second)
+contoso-webstore-web-01.contoso.local,10.10.1.10,4,8192,Windows Server 2022,10.0.20348,x64,Virtual,VMware,19,43,1,4,5,UEFI,1,77,128,4,2,57,38,,,,,
+contoso-webstore-web-02.contoso.local,10.10.1.11,4,8192,Windows Server 2016,10.0.14393,x64,Virtual,Hyper-V,22,54,1,11,9,UEFI,1,40,128,4,3,66,44,,,,,
+contoso-webstore-web-03.contoso.local,10.10.1.12,4,8192,Windows Server 2016,10.0.14393,x64,Virtual,VMware,27,43,1,8,6,BIOS,1,62,128,5,3,81,54,,,,,
+contoso-webstore-web-04.contoso.local,10.10.1.13,4,8192,Windows Server 2019,10.0.17763,x64,Virtual,VMware,32,49,1,15,7,UEFI,1,76,128,6,4,96,64,,,,,
+contoso-webstore-web-05.contoso.local,10.10.1.14,4,8192,Windows Server 2016,10.0.14393,x64,Virtual,VMware,27,48,1,7,11,UEFI,1,80,128,5,3,81,54,,,,,
+contoso-webstore-web-06.contoso.local,10.10.1.15,4,8192,Windows Server 2022,10.0.20348,x64,Virtual,VMware,32,47,1,10,24,UEFI,1,69,128,6,4,96,64,,,,,
+contoso-webstore-app-01.contoso.local,10.10.2.10,8,16384,Windows Server 2019,10.0.17763,x64,Virtual,VMware,26,60,1,15,14,UEFI,2,158,128,5,3,78,52,256,31,23,780,520
+contoso-webstore-app-02.contoso.local,10.10.2.11,8,16384,Windows Server 2022,10.0.20348,x64,Virtual,VMware,33,54,1,12,18,BIOS,2,245,128,7,4,99,66,256,40,30,990,660
+contoso-webstore-app-03.contoso.local,10.10.2.12,8,16384,Windows Server 2022,10.0.20348,x64,Virtual,VMware,49,51,1,25,22,UEFI,2,230,128,10,6,147,98,256,59,44,1470,980
+contoso-webstore-app-04.contoso.local,10.10.2.13,8,16384,Windows Server 2019,10.0.17763,x64,Virtual,VMware,42,50,1,14,16,BIOS,2,248,128,8,5,126,84,256,50,38,1260,840
+contoso-webstore-sql-01.contoso.local,10.10.3.10,16,65536,Windows Server 2016,10.0.14393,x64,Virtual,VMware,46,68,2,23,24,UEFI,2,678,128,9,6,138,92,1024,55,41,1380,920
+contoso-webstore-sql-02.contoso.local,10.10.3.11,16,65536,Windows Server 2016,10.0.14393,x64,Virtual,VMware,55,74,2,32,14,BIOS,2,723,128,11,7,165,110,1024,66,50,1650,1100
+contoso-erp-app-01.contoso.local,10.10.5.10,16,32768,Windows Server 2016,10.0.14393,x64,Virtual,VMware,50,77,1,18,16,BIOS,2,535,128,10,6,150,100,512,60,45,1500,1000
+contoso-erp-app-02.contoso.local,10.10.5.11,16,32768,Windows Server 2016,10.0.14393,x64,Virtual,VMware,51,74,1,17,28,UEFI,2,457,128,10,6,153,102,512,61,46,1530,1020
+contoso-erp-app-03.contoso.local,10.10.5.12,16,32768,Windows Server 2016,10.0.14393,x64,Virtual,Hyper-V,37,61,1,12,18,UEFI,2,531,128,7,4,111,74,512,44,33,1110,740
+contoso-erp-sql-01.contoso.local,10.10.5.13,24,131072,Windows Server 2016,10.0.14393,x64,Virtual,VMware,55,83,2,20,25,BIOS,2,1549,128,11,7,165,110,2048,66,50,1650,1100
+contoso-hr-app-01.contoso.local,10.10.6.10,4,8192,Windows Server 2012 R2,6.3.9600,x64,Virtual,Hyper-V,14,45,1,4,7,BIOS,1,65,128,3,2,42,28,,,,,
+contoso-hr-app-02.contoso.local,10.10.6.11,4,8192,Windows Server 2012 R2,6.3.9600,x64,Virtual,VMware,15,52,1,7,8,BIOS,1,53,128,3,2,45,30,,,,,
+contoso-hr-sql-01.contoso.local,10.10.6.12,8,32768,Windows Server 2012 R2,6.3.9600,x64,Virtual,VMware,23,60,2,13,7,BIOS,2,402,128,5,3,69,46,512,28,21,690,460
+contoso-bi-app-01.contoso.local,10.10.7.10,8,32768,Windows Server 2019,10.0.17763,x64,Virtual,VMware,53,72,1,15,12,UEFI,2,697,128,11,6,159,106,1024,64,48,1590,1060
+contoso-bi-app-02.contoso.local,10.10.7.11,8,32768,Windows Server 2019,10.0.17763,x64,Virtual,Hyper-V,41,71,1,9,29,BIOS,2,635,128,8,5,123,82,1024,49,37,1230,820
+contoso-bi-sql-01.contoso.local,10.10.7.12,16,65536,Windows Server 2019,10.0.17763,x64,Virtual,VMware,64,62,2,30,25,UEFI,2,1467,128,13,8,192,128,2048,77,58,1920,1280
+contoso-intranet-web-01.contoso.local,10.10.8.10,4,8192,Windows Server 2019,10.0.17763,x64,Virtual,VMware,10,32,1,6,8,BIOS,1,54,128,2,1,30,20,,,,,
+contoso-intranet-web-02.contoso.local,10.10.8.11,4,8192,Windows Server 2016,10.0.14393,x64,Virtual,VMware,6,37,1,2,3,UEFI,1,49,128,1,1,18,12,,,,,
+contoso-intranet-sql-01.contoso.local,10.10.8.12,8,32768,Windows Server 2016,10.0.14393,x64,Virtual,VMware,18,43,2,9,5,UEFI,2,229,128,4,2,54,36,512,22,16,540,360
+contoso-lnx-api-01.contoso.local,10.10.4.10,4,16384,Red Hat Enterprise Linux 8,8.8,x64,Virtual,VMware,36,60,1,16,25,UEFI,1,46,256,7,4,108,72,,,,,
+contoso-lnx-api-02.contoso.local,10.10.4.11,8,8192,Red Hat Enterprise Linux 7,7.9,x64,Virtual,VMware,43,59,1,9,11,BIOS,1,111,256,9,5,129,86,,,,,
+contoso-lnx-api-03.contoso.local,10.10.4.12,8,8192,Red Hat Enterprise Linux 9,9.3,x64,Virtual,VMware,33,49,1,18,22,UEFI,1,79,128,7,4,99,66,,,,,
+contoso-lnx-api-04.contoso.local,10.10.4.13,4,8192,Red Hat Enterprise Linux 7,7.9,x64,Virtual,VMware,31,62,1,15,23,BIOS,1,119,256,6,4,93,62,,,,,
+contoso-lnx-api-05.contoso.local,10.10.4.14,4,16384,Red Hat Enterprise Linux 7,7.9,x64,Virtual,VMware,20,50,1,10,14,BIOS,1,92,256,4,2,60,40,,,,,
+contoso-lnx-api-06.contoso.local,10.10.4.15,4,16384,Red Hat Enterprise Linux 7,7.9,x64,Virtual,VMware,21,60,1,11,10,BIOS,1,65,128,4,3,63,42,,,,,
+contoso-lnx-web-01.contoso.local,10.10.4.16,2,4096,Ubuntu Linux,22.04,x64,Virtual,VMware,16,47,1,9,6,UEFI,1,28,64,3,2,48,32,,,,,
+contoso-lnx-web-02.contoso.local,10.10.4.17,4,4096,Ubuntu Linux,22.04,x64,Virtual,VMware,13,43,1,3,7,UEFI,1,38,64,3,2,39,26,,,,,
+contoso-lnx-web-03.contoso.local,10.10.4.18,2,8192,Ubuntu Linux,22.04,x64,Virtual,VMware,28,41,1,10,14,BIOS,1,21,64,6,3,84,56,,,,,
+contoso-lnx-web-04.contoso.local,10.10.4.19,4,8192,Ubuntu Linux,20.04,x64,Virtual,Hyper-V,13,44,1,4,8,UEFI,1,41,64,3,2,39,26,,,,,
+contoso-lnx-sap-01.contoso.local,10.10.9.10,16,131072,SUSE Linux Enterprise 12,12 SP5,x64,Virtual,VMware,49,78,2,26,19,BIOS,2,1480,128,10,6,147,98,2048,59,44,1470,980
+contoso-lnx-sap-02.contoso.local,10.10.9.11,16,131072,SUSE Linux Enterprise 12,12 SP5,x64,Virtual,VMware,44,74,2,25,30,BIOS,2,1606,128,9,5,132,88,2048,53,40,1320,880
+contoso-infra-dc-01.contoso.local,10.10.0.10,4,8192,Windows Server 2019,10.0.17763,x64,Virtual,Hyper-V,8,39,1,2,3,UEFI,1,46,128,2,1,24,16,,,,,
+contoso-infra-dc-02.contoso.local,10.10.0.11,4,8192,Windows Server 2022,10.0.20348,x64,Virtual,VMware,8,42,1,2,5,UEFI,1,52,128,2,1,24,16,,,,,
+contoso-infra-file-01.contoso.local,10.10.0.12,4,16384,Windows Server 2012 R2,6.3.9600,x64,Physical,,16,49,2,9,8,BIOS,2,3439,128,3,2,48,32,4096,19,14,480,320
+contoso-infra-file-02.contoso.local,10.10.0.13,4,16384,Windows Server 2016,10.0.14393,x64,Physical,,17,48,2,9,8,BIOS,2,3261,128,3,2,51,34,4096,20,15,510,340
+contoso-infra-print-01.contoso.local,10.10.0.14,2,4096,Windows Server 2012 R2,6.3.9600,x64,Virtual,VMware,4,32,1,1,2,BIOS,1,19,64,1,1,12,8,,,,,
+contoso-infra-backup-01.contoso.local,10.10.0.15,8,32768,Windows Server 2019,10.0.17763,x64,Physical,,37,44,2,13,19,BIOS,2,3424,128,7,4,111,74,4096,44,33,1110,740
+contoso-dev-app-01.contoso.local,10.10.10.10,4,8192,Ubuntu Linux,22.04,x64,Virtual,VMware,12,37,1,4,5,UEFI,1,30,128,2,1,36,24,,,,,
+contoso-dev-app-02.contoso.local,10.10.10.11,4,8192,Ubuntu Linux,22.04,x64,Virtual,VMware,6,33,1,2,4,UEFI,1,61,128,1,1,18,12,,,,,
+contoso-dev-app-03.contoso.local,10.10.10.12,4,8192,Ubuntu Linux,22.04,x64,Virtual,VMware,9,25,1,5,3,UEFI,1,57,128,2,1,27,18,,,,,
+contoso-dev-app-04.contoso.local,10.10.10.13,4,8192,Ubuntu Linux,22.04,x64,Virtual,VMware,9,33,1,3,6,UEFI,1,46,128,2,1,27,18,,,,,
+contoso-test-app-01.contoso.local,10.10.11.10,4,8192,Windows Server 2019,10.0.17763,x64,Virtual,VMware,4,32,1,1,1,BIOS,1,31,128,1,1,12,8,,,,,
+contoso-test-app-02.contoso.local,10.10.11.11,4,8192,Windows Server 2019,10.0.17763,x64,Virtual,VMware,6,44,1,1,1,UEFI,1,40,128,1,1,18,12,,,,,
+contoso-test-app-03.contoso.local,10.10.11.12,4,8192,Ubuntu Linux,22.04,x64,Virtual,VMware,15,31,1,8,5,BIOS,1,67,128,3,2,45,30,,,,,

@@ -1,0 +1,51 @@
+name,ip_address,fqdn,os,os_version,cpu_count,ram,disk_space,virtual,hypervisor,u_environment,u_business_criticality,u_application,u_tier,u_avg_cpu_pct,u_avg_mem_pct,install_status,location
+contoso-webstore-web-01,10.10.1.10,contoso-webstore-web-01.contoso.local,Windows Server 2022,10.0.20348,4,8,77,true,VMware,Production,High,Contoso WEBSTORE,web,19,43,Installed,Contoso DC1
+contoso-webstore-web-02,10.10.1.11,contoso-webstore-web-02.contoso.local,Windows Server 2016,10.0.14393,4,8,40,true,Hyper-V,Production,High,Contoso WEBSTORE,web,22,54,Installed,Contoso DC1
+contoso-webstore-web-03,10.10.1.12,contoso-webstore-web-03.contoso.local,Windows Server 2016,10.0.14393,4,8,62,true,VMware,Production,High,Contoso WEBSTORE,web,27,43,Installed,Contoso DC1
+contoso-webstore-web-04,10.10.1.13,contoso-webstore-web-04.contoso.local,Windows Server 2019,10.0.17763,4,8,76,true,VMware,Production,High,Contoso WEBSTORE,web,32,49,Installed,Contoso DC1
+contoso-webstore-web-05,10.10.1.14,contoso-webstore-web-05.contoso.local,Windows Server 2016,10.0.14393,4,8,80,true,VMware,Production,High,Contoso WEBSTORE,web,27,48,Installed,Contoso DC1
+contoso-webstore-web-06,10.10.1.15,contoso-webstore-web-06.contoso.local,Windows Server 2022,10.0.20348,4,8,69,true,VMware,Production,High,Contoso WEBSTORE,web,32,47,Installed,Contoso DC1
+contoso-webstore-app-01,10.10.2.10,contoso-webstore-app-01.contoso.local,Windows Server 2019,10.0.17763,8,16,158,true,VMware,Production,High,Contoso WEBSTORE,app,26,60,Installed,Contoso DC1
+contoso-webstore-app-02,10.10.2.11,contoso-webstore-app-02.contoso.local,Windows Server 2022,10.0.20348,8,16,245,true,VMware,Production,High,Contoso WEBSTORE,app,33,54,Installed,Contoso DC1
+contoso-webstore-app-03,10.10.2.12,contoso-webstore-app-03.contoso.local,Windows Server 2022,10.0.20348,8,16,230,true,VMware,Production,High,Contoso WEBSTORE,app,49,51,Installed,Contoso DC1
+contoso-webstore-app-04,10.10.2.13,contoso-webstore-app-04.contoso.local,Windows Server 2019,10.0.17763,8,16,248,true,VMware,Production,High,Contoso WEBSTORE,app,42,50,Installed,Contoso DC1
+contoso-webstore-sql-01,10.10.3.10,contoso-webstore-sql-01.contoso.local,Windows Server 2016,10.0.14393,16,64,678,true,VMware,Production,High,Contoso WEBSTORE,sql,46,68,Installed,Contoso DC1
+contoso-webstore-sql-02,10.10.3.11,contoso-webstore-sql-02.contoso.local,Windows Server 2016,10.0.14393,16,64,723,true,VMware,Production,High,Contoso WEBSTORE,sql,55,74,Installed,Contoso DC1
+contoso-erp-app-01,10.10.5.10,contoso-erp-app-01.contoso.local,Windows Server 2016,10.0.14393,16,32,535,true,VMware,Production,High,Contoso ERP,app,50,77,Installed,Contoso DC1
+contoso-erp-app-02,10.10.5.11,contoso-erp-app-02.contoso.local,Windows Server 2016,10.0.14393,16,32,457,true,VMware,Production,High,Contoso ERP,app,51,74,Installed,Contoso DC1
+contoso-erp-app-03,10.10.5.12,contoso-erp-app-03.contoso.local,Windows Server 2016,10.0.14393,16,32,531,true,Hyper-V,Production,High,Contoso ERP,app,37,61,Installed,Contoso DC1
+contoso-erp-sql-01,10.10.5.13,contoso-erp-sql-01.contoso.local,Windows Server 2016,10.0.14393,24,128,1549,true,VMware,Production,High,Contoso ERP,sql,55,83,Installed,Contoso DC1
+contoso-hr-app-01,10.10.6.10,contoso-hr-app-01.contoso.local,Windows Server 2012 R2,6.3.9600,4,8,65,true,Hyper-V,Production,Medium,Contoso HR,app,14,45,Installed,Contoso DC1
+contoso-hr-app-02,10.10.6.11,contoso-hr-app-02.contoso.local,Windows Server 2012 R2,6.3.9600,4,8,53,true,VMware,Production,Medium,Contoso HR,app,15,52,Installed,Contoso DC1
+contoso-hr-sql-01,10.10.6.12,contoso-hr-sql-01.contoso.local,Windows Server 2012 R2,6.3.9600,8,32,402,true,VMware,Production,Medium,Contoso HR,sql,23,60,Installed,Contoso DC1
+contoso-bi-app-01,10.10.7.10,contoso-bi-app-01.contoso.local,Windows Server 2019,10.0.17763,8,32,697,true,VMware,Production,Medium,Contoso BI,app,53,72,Installed,Contoso DC1
+contoso-bi-app-02,10.10.7.11,contoso-bi-app-02.contoso.local,Windows Server 2019,10.0.17763,8,32,635,true,Hyper-V,Production,Medium,Contoso BI,app,41,71,Installed,Contoso DC1
+contoso-bi-sql-01,10.10.7.12,contoso-bi-sql-01.contoso.local,Windows Server 2019,10.0.17763,16,64,1467,true,VMware,Production,Medium,Contoso BI,sql,64,62,Installed,Contoso DC1
+contoso-intranet-web-01,10.10.8.10,contoso-intranet-web-01.contoso.local,Windows Server 2019,10.0.17763,4,8,54,true,VMware,Production,Low,Contoso INTRANET,web,10,32,Installed,Contoso DC1
+contoso-intranet-web-02,10.10.8.11,contoso-intranet-web-02.contoso.local,Windows Server 2016,10.0.14393,4,8,49,true,VMware,Production,Low,Contoso INTRANET,web,6,37,Installed,Contoso DC1
+contoso-intranet-sql-01,10.10.8.12,contoso-intranet-sql-01.contoso.local,Windows Server 2016,10.0.14393,8,32,229,true,VMware,Production,Low,Contoso INTRANET,sql,18,43,Installed,Contoso DC1
+contoso-lnx-api-01,10.10.4.10,contoso-lnx-api-01.contoso.local,Red Hat Enterprise Linux 8,8.8,4,16,46,true,VMware,Production,High,Contoso LNX,api,36,60,Installed,Contoso DC1
+contoso-lnx-api-02,10.10.4.11,contoso-lnx-api-02.contoso.local,Red Hat Enterprise Linux 7,7.9,8,8,111,true,VMware,Production,High,Contoso LNX,api,43,59,Installed,Contoso DC1
+contoso-lnx-api-03,10.10.4.12,contoso-lnx-api-03.contoso.local,Red Hat Enterprise Linux 9,9.3,8,8,79,true,VMware,Production,High,Contoso LNX,api,33,49,Installed,Contoso DC1
+contoso-lnx-api-04,10.10.4.13,contoso-lnx-api-04.contoso.local,Red Hat Enterprise Linux 7,7.9,4,8,119,true,VMware,Production,High,Contoso LNX,api,31,62,Installed,Contoso DC1
+contoso-lnx-api-05,10.10.4.14,contoso-lnx-api-05.contoso.local,Red Hat Enterprise Linux 7,7.9,4,16,92,true,VMware,Production,High,Contoso LNX,api,20,50,Installed,Contoso DC1
+contoso-lnx-api-06,10.10.4.15,contoso-lnx-api-06.contoso.local,Red Hat Enterprise Linux 7,7.9,4,16,65,true,VMware,Production,High,Contoso LNX,api,21,60,Installed,Contoso DC1
+contoso-lnx-web-01,10.10.4.16,contoso-lnx-web-01.contoso.local,Ubuntu Linux,22.04,2,4,28,true,VMware,Production,Medium,Contoso LNX,web,16,47,Installed,Contoso DC1
+contoso-lnx-web-02,10.10.4.17,contoso-lnx-web-02.contoso.local,Ubuntu Linux,22.04,4,4,38,true,VMware,Production,Medium,Contoso LNX,web,13,43,Installed,Contoso DC1
+contoso-lnx-web-03,10.10.4.18,contoso-lnx-web-03.contoso.local,Ubuntu Linux,22.04,2,8,21,true,VMware,Production,Medium,Contoso LNX,web,28,41,Installed,Contoso DC1
+contoso-lnx-web-04,10.10.4.19,contoso-lnx-web-04.contoso.local,Ubuntu Linux,20.04,4,8,41,true,Hyper-V,Production,Medium,Contoso LNX,web,13,44,Installed,Contoso DC1
+contoso-lnx-sap-01,10.10.9.10,contoso-lnx-sap-01.contoso.local,SUSE Linux Enterprise 12,12 SP5,16,128,1480,true,VMware,Production,High,Contoso LNX,sap,49,78,Installed,Contoso DC1
+contoso-lnx-sap-02,10.10.9.11,contoso-lnx-sap-02.contoso.local,SUSE Linux Enterprise 12,12 SP5,16,128,1606,true,VMware,Production,High,Contoso LNX,sap,44,74,Installed,Contoso DC1
+contoso-infra-dc-01,10.10.0.10,contoso-infra-dc-01.contoso.local,Windows Server 2019,10.0.17763,4,8,46,true,Hyper-V,Production,High,Contoso INFRA,dc,8,39,Installed,Contoso DC1
+contoso-infra-dc-02,10.10.0.11,contoso-infra-dc-02.contoso.local,Windows Server 2022,10.0.20348,4,8,52,true,VMware,Production,High,Contoso INFRA,dc,8,42,Installed,Contoso DC1
+contoso-infra-file-01,10.10.0.12,contoso-infra-file-01.contoso.local,Windows Server 2012 R2,6.3.9600,4,16,3439,false,n/a,Production,Medium,Contoso INFRA,file,16,49,Installed,Contoso DC1
+contoso-infra-file-02,10.10.0.13,contoso-infra-file-02.contoso.local,Windows Server 2016,10.0.14393,4,16,3261,false,n/a,Production,Medium,Contoso INFRA,file,17,48,Installed,Contoso DC1
+contoso-infra-print-01,10.10.0.14,contoso-infra-print-01.contoso.local,Windows Server 2012 R2,6.3.9600,2,4,19,true,VMware,Production,Low,Contoso INFRA,print,4,32,Installed,Contoso DC1
+contoso-infra-backup-01,10.10.0.15,contoso-infra-backup-01.contoso.local,Windows Server 2019,10.0.17763,8,32,3424,false,n/a,Production,Medium,Contoso INFRA,backup,37,44,Installed,Contoso DC1
+contoso-dev-app-01,10.10.10.10,contoso-dev-app-01.contoso.local,Ubuntu Linux,22.04,4,8,30,true,VMware,Development,Low,Contoso DEV,app,12,37,Installed,Contoso DC1
+contoso-dev-app-02,10.10.10.11,contoso-dev-app-02.contoso.local,Ubuntu Linux,22.04,4,8,61,true,VMware,Development,Low,Contoso DEV,app,6,33,Installed,Contoso DC1
+contoso-dev-app-03,10.10.10.12,contoso-dev-app-03.contoso.local,Ubuntu Linux,22.04,4,8,57,true,VMware,Development,Low,Contoso DEV,app,9,25,Installed,Contoso DC1
+contoso-dev-app-04,10.10.10.13,contoso-dev-app-04.contoso.local,Ubuntu Linux,22.04,4,8,46,true,VMware,Development,Low,Contoso DEV,app,9,33,Installed,Contoso DC1
+contoso-test-app-01,10.10.11.10,contoso-test-app-01.contoso.local,Windows Server 2019,10.0.17763,4,8,31,true,VMware,Test,Low,Contoso TEST,app,4,32,Installed,Contoso DC1
+contoso-test-app-02,10.10.11.11,contoso-test-app-02.contoso.local,Windows Server 2019,10.0.17763,4,8,40,true,VMware,Test,Low,Contoso TEST,app,6,44,Installed,Contoso DC1
+contoso-test-app-03,10.10.11.12,contoso-test-app-03.contoso.local,Ubuntu Linux,22.04,4,8,67,true,VMware,Test,Low,Contoso TEST,app,15,31,Installed,Contoso DC1

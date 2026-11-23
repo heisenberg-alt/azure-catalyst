@@ -13,6 +13,7 @@ Research dossier, customer demo runbook, and hackathon plan for **Azure Catalyst
 | [Hackathon plan](docs/03-hackathon-plan.md) | "Catalyst Cup": 1-day, 5-challenge event with schedule, rubric, and logistics |
 | [Demo dataset](docs/assets/demo-inventory.csv) | 15-server Contoso Retail inventory for the CSV import path |
 | [Publishing guide](docs/04-github-pages-plan.md) | How the GitHub Pages site is built and how to take it live |
+| [**MicroHack**](microhack/Readme.md) | Half-day, five-challenge MicroHack in the [microsoft/MicroHack](https://github.com/microsoft/MicroHack) format, with coach walkthroughs, inventory generator, and Bicep lab template |
 
 ## Preview the site locally
 

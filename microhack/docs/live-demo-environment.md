@@ -30,6 +30,7 @@ All files are in `templates/inventory/` and are regenerated deterministically by
 | `contoso-50.csv` | **Start discovery → Using file import → Import using CSV** | 50 servers in the official 27-column template. Servers only. |
 | `contoso-servicenow.csv` | **Start discovery → Using file import → Inventory exports from ServiceNow, Dynatrace, Ansible, etc.** | Same 50 servers as a CMDB-style export. |
 | `contoso-webapps.csv` | Upload **together with** `contoso-servicenow.csv` in the same AI import | 18 web app instances (ASP.NET Core, ASP.NET Framework 4.8, Java Spring Boot on Tomcat) linked to their host servers. This is what makes **web apps** appear in inventory, which is a prerequisite for code insights. |
+| `contoso-ai-import.zip` | **Start discovery → Using file import → Inventory exports from ServiceNow, Dynatrace, Ansible, etc.** | The two files above plus `context.txt`, bundled because the upload control accepts one file. **Use this one.** |
 
 > Use **either** the template CSV **or** the AI import for the servers, not both, unless you want to demonstrate that re-imports update servers by name. For the code insights demo the AI import with both files is the recommended path.
 
@@ -41,14 +42,21 @@ These steps run in the portal. Portal labels are still transitioning from "Azure
 
 1. Open the project and select **Start discovery → Using file import**.
 2. Choose **Inventory exports from ServiceNow, Dynatrace, Ansible, etc.**
-3. Upload `contoso-servicenow.csv` and `contoso-webapps.csv` in one upload (individually or as a ZIP). Optionally add this context file text as `context.txt`:
+3. The upload control takes **one file**, so upload the bundle `templates/inventory/contoso-ai-import.zip`. It contains `contoso-servicenow.csv`, `contoso-webapps.csv`, and `context.txt` (the mapping hints below). Azure Catalyst unpacks the ZIP and interprets the files together, which is what links web apps to their host servers. Rebuild the bundle after regenerating the CSVs:
+
+   ```bash
+   cd templates/inventory && python -c "import zipfile; z=zipfile.ZipFile('contoso-ai-import.zip','w',zipfile.ZIP_DEFLATED); [z.write(f) for f in ('contoso-servicenow.csv','contoso-webapps.csv','context.txt')]; z.close()"
+   ```
+
+   Contents of `context.txt`:
 
    ```text
-   contoso-servicenow.csv lists servers. The "name" column is the short hostname and "fqdn" is the full name.
-   "ram" is in GB. "virtual" false means a physical server. "hypervisor" n/a means none.
+   contoso-servicenow.csv lists servers. The "name" column is the short hostname and "fqdn" is the fully qualified name.
+   "cpu_count" is the number of cores. "ram" is in GB. "disk_space" is storage in use in GB.
+   "virtual" false means a physical server. "hypervisor" n/a means none.
    contoso-webapps.csv lists web apps. Match "host_server" to "name" in contoso-servicenow.csv.
    "web_server" IIS means an ASP.NET web app on Windows; Apache Tomcat means a Java web app on Linux.
-   "u_application" is the application grouping for both files.
+   "u_application" in both files is the application grouping.
    ```
 
 4. Review the proposal. Check that every web app row shows a host in the **Server** column, that RAM was read as GB, and that physical servers are not virtual. Fix via the review files or **Review with Copilot**.

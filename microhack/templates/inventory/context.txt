@@ -1,0 +1,8 @@
+contoso-servicenow.csv lists servers. The "name" column is the short hostname and "fqdn" is the fully qualified name.
+"cpu_count" is the number of cores. "ram" is in GB. "disk_space" is storage in use in GB.
+"virtual" false means a physical server. "hypervisor" n/a means none.
+"u_avg_cpu_pct" and "u_avg_mem_pct" are average CPU and memory utilization percentages.
+contoso-webapps.csv lists web apps. Match "host_server" to "name" in contoso-servicenow.csv (or "host_fqdn" to "fqdn").
+"web_server" IIS means an ASP.NET web app on Windows; Apache Tomcat means a Java web app on Linux. "framework" and "framework_version" describe the web app runtime.
+"u_application" in both files is the application grouping. "u_environment" is the environment tag. "u_business_criticality" is business criticality.
+Use contoso-servicenow.csv as the source of truth for server properties.

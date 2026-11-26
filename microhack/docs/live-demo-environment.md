@@ -57,6 +57,9 @@ These steps run in the portal. Portal labels are still transitioning from "Azure
 
 ### 2. Business case and assessments
 
+> ℹ️ **Observed in the live project (Nov 2026):** after inventory is saved, the project Overview switches to a staged **Discover → Decide → Plan → Execute** view and the **Decide** stage starts generating artifacts on its own: an `Inventory-Snapshot` (downloadable immediately), an `Estate-BusinessCase`, and an `AzureCatalyst-Briefing`. The banner says this can take up to 4 hours; in practice it is usually much faster. You do **not** have to wait: Discover → **Applications** and **Web apps**, code insights upload, and Plan → **Assessments** all work while Decide is generating. The "Review business case" and "Review assessment" best-practice items light up when the artifacts are ready. You can still create a named multi-strategy business case manually if you want specific settings.
+
+
 Follow [Challenge 2](../challenges/challenge-02.md) and [Challenge 3](../challenges/challenge-03.md). For the code insights flow also create an **application assessment** (Decide and Plan → Assessments → Create assessment) scoped to the `Contoso WEBSTORE`, `Contoso INTRANET`, and `Contoso LNX` applications so that web apps are evaluated against App Service, Container Apps, and AKS targets.
 
 ### 3. Add code insights from GitHub Copilot modernization

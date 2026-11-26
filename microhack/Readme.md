@@ -52,6 +52,8 @@ Complete the [environment setup guide](docs/environment-setup.md) before startin
 
 > 📖 New to Azure Catalyst? Read [docs/00-fundamentals.md](docs/00-fundamentals.md) first (~15 min). It gives you the mental model: *discover → decide → plan → execute*, and where the Catalyst agent fits.
 
+> 🧪 A live demo environment deployed from this kit, including the **GitHub Copilot modernization code insights** flow, is documented in [docs/live-demo-environment.md](docs/live-demo-environment.md).
+
 # MicroHack challenges
 
 ## Challenges

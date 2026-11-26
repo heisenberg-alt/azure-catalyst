@@ -69,6 +69,12 @@ python labautomation/generate-inventory.py --servers 50 --seed 42 --format servi
 
 Your organization must permit the exported inventory data to be processed by AI in Azure Catalyst.
 
+To also get **web apps** into inventory (required for the GitHub Copilot modernization code insights flow), generate the matching web app export and upload it in the same AI import:
+
+```bash
+python labautomation/generate-inventory.py --servers 50 --seed 42 --format webapps --out contoso-webapps.csv
+```
+
 ## Troubleshooting
 
 | Symptom | Cause | Fix |

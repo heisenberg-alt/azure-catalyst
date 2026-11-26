@@ -9,8 +9,12 @@ and contains utilization data for performance-based sizing.
 
 The --format servicenow option emits a CMDB-style export with ServiceNow-like
 column names, intended for the AI inventory-export import (preview) bonus.
+The --format webapps option emits a matching web app export (IIS and Tomcat sites
+linked to host servers) so that web apps appear in inventory and code insights
+from GitHub Copilot modernization can be attached to them.
 
     python generate-inventory.py --format servicenow --out contoso-servicenow.csv
+    python generate-inventory.py --format webapps --out contoso-webapps.csv
 
 Only the Python standard library is used.
 """
@@ -199,6 +203,40 @@ def write_servicenow_csv(servers: list[dict], out) -> None:
         ])
 
 
+WEBAPP_HEADER = [
+    "web_app_name", "host_server", "host_fqdn", "web_server", "framework", "framework_version",
+    "runtime", "bindings", "physical_path", "app_pool_or_context", "parent_application",
+    "u_environment", "u_business_criticality",
+]
+
+# Web apps hosted on the web/api tiers. Code insights in Azure Catalyst support ASP.NET and Java web apps.
+WEBAPP_CATALOG = {
+    ("webstore", "web"): ("ContosoWebStore", "IIS 10.0", "ASP.NET Core", "8.0", ".NET 8", "https://shop.contoso.com:443", r"D:\sites\webstore", "WebStoreAppPool"),
+    ("intranet", "web"): ("ContosoIntranet", "IIS 10.0", "ASP.NET Framework", "4.8", ".NET Framework 4.8", "http://intranet.contoso.local:80", r"D:\sites\intranet", "IntranetAppPool"),
+    ("lnx", "web"): ("ContosoPhotoAlbum", "Apache Tomcat 9.0", "Java Spring Boot", "2.7", "OpenJDK 11", "http://photos.contoso.com:8080", "/opt/tomcat/webapps/photoalbum", "/photoalbum"),
+    ("lnx", "api"): ("ContosoCatalogApi", "Apache Tomcat 9.0", "Java Spring Boot", "2.7", "OpenJDK 11", "http://api.contoso.com:8080", "/opt/tomcat/webapps/catalog", "/catalog"),
+}
+
+
+def write_webapps_csv(servers: list[dict], out) -> None:
+    """CMDB-style web app export for the AI inventory-export import (preview).
+
+    One row per web app instance, linked to its host server by name. Intended to be uploaded
+    together with the ServiceNow-style server export so Azure Catalyst can link web apps to hosts.
+    """
+    w = csv.writer(out, lineterminator="\n")
+    w.writerow(WEBAPP_HEADER)
+    for s in servers:
+        entry = WEBAPP_CATALOG.get((s["app"], s["tier"]))
+        if not entry:
+            continue
+        name, web_server, framework, fw_ver, runtime, binding, path, pool = entry
+        w.writerow([
+            name, s["name"].split(".")[0], s["name"], web_server, framework, fw_ver, runtime,
+            binding, path, pool, f"Contoso {s['app'].upper()}", s["environment"], s["criticality"],
+        ])
+
+
 def validate(servers: list[dict]) -> None:
     names = [s["name"] for s in servers]
     assert len(names) == len(set(names)), "duplicate server names"
@@ -213,14 +251,14 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--servers", type=int, default=50, help="number of servers to generate (default 50)")
     p.add_argument("--seed", type=int, default=42, help="random seed for reproducible output")
-    p.add_argument("--format", choices=["template", "servicenow"], default="template")
+    p.add_argument("--format", choices=["template", "servicenow", "webapps"], default="template")
     p.add_argument("--out", default="-", help="output file (default stdout)")
     a = p.parse_args(argv)
     if a.servers < len(ESTATE):
         p.error(f"--servers must be at least {len(ESTATE)} (one per tier)")
     servers = build_servers(a.servers, a.seed)
     validate(servers)
-    writer = write_template_csv if a.format == "template" else write_servicenow_csv
+    writer = {"template": write_template_csv, "servicenow": write_servicenow_csv, "webapps": write_webapps_csv}[a.format]
     if a.out == "-":
         writer(servers, sys.stdout)
     else:

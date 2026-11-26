@@ -86,7 +86,26 @@ Code insights attach a GitHub Copilot modernization or AppCAT code assessment re
    Expect `Distribution complete: m/n app(s) distributed`. Reports are pushed into the project automatically.
 5. Back in the portal, the **Code changes** column shows **Available**. Existing assessments are marked outdated; select **Recalculate**, then open **View details** to see Issues, Warnings, and Information with remediation guidance and effort estimates (Copilot effort is estimated at about 40% of manual effort).
 
-**ZIP route** (if the CLI cannot reach your repos): generate `report.json` with the GitHub Copilot modernization extension (**Run Assessment**) or AppCAT, zip the JSON files (under 100 files, under 50 MB), then **Add code insights → GitHub Copilot modernization → Single code assessment with manual report upload → Upload a ZIP file**, map each report to a web app, and **Add**.
+**ZIP route, ready to use.** `templates/code-insights/contoso-code-insights.zip` contains real reports generated on 2026-11-26 from the [Azure-Samples/PhotoAlbum](https://github.com/Azure-Samples/PhotoAlbum) ASP.NET sample:
+
+| File in ZIP | Producer | Targets | Findings |
+|---|---|---|---|
+| `photoalbum-dotnet-copilot-modernization.report.json` | `modernize assess` (GitHub Copilot modernization CLI 1.0.95) | All (App Service Windows/Linux, AKS, Container Apps) | 7 issues, 10 incidents, 24 story points; 1 mandatory (Windows AD identity); recommends App Service (Linux) and a .NET 10 upgrade |
+| `photoalbum-dotnet-appservice-linux.report.json` | AppCAT .NET 1.0.1127 | App Service (Linux) | Same 7 issues, scoped to one target |
+| `photoalbum-dotnet-aks-linux.report.json` | AppCAT .NET 1.0.1127 | AKS (Linux) | Same 7 issues, scoped to one target |
+
+Upload it with **Add code insights → GitHub Copilot modernization → Single code assessment with manual report upload → Upload a ZIP file**, then map the Copilot modernization report to **ContosoWebStore** and **ContosoIntranet** (the ASP.NET web apps), select **Add**, and **Recalculate** the application assessment. Rebuild the bundle after adding more `*.report.json` files with `python templates/code-insights/build-zip.py`.
+
+Reproduce the reports (PowerShell):
+
+```powershell
+# GitHub Copilot modernization CLI: multi-target report.json, markdown summary, wave plan
+modernize assess --source C:\azure-catalyst-samples\PhotoAlbum --output-path .\assessment-dotnet --format markdown
+# AppCAT .NET: one target per run
+appcat analyze .\PhotoAlbum.sln --source Solution --target AppService.Linux --serializer json --report .\report.json --code --binaries --privacyMode Unrestricted --non-interactive
+```
+
+**Generating your own ZIP** (if the CLI cannot reach your repos): generate `report.json` with the GitHub Copilot modernization extension (**Run Assessment**) or AppCAT, zip the JSON files (under 100 files, under 50 MB), then **Add code insights → GitHub Copilot modernization → Single code assessment with manual report upload → Upload a ZIP file**, map each report to a web app, and **Add**.
 
 ### 4. Catalyst agent and wave plan
 
@@ -97,6 +116,7 @@ Continue with [Challenge 4](../challenges/challenge-04.md) and [Challenge 5](../
 - `modernize` CLI 1.0.95, GitHub Copilot CLI, .NET 10 SDK, and Java 25 are installed on the demo workstation.
 - The .NET CLI needs `APPDATA`, `LOCALAPPDATA`, and `PROGRAMDATA` set in whatever shell runs it; a shell without them fails every NuGet operation with `Value cannot be null (Parameter 'path1')`, which also breaks the modernize CLI's automatic AppCAT install.
 - Sample applications are cloned to `C:\azure-catalyst-samples\PhotoAlbum` and `C:\azure-catalyst-samples\PhotoAlbum-Java`.
+- This workstation blocks `api.nuget.org`. Install .NET tools through the Microsoft package feed proxy with an isolated NuGet config that lists only `https://packagefeedproxy.microsoft.io/nuget/v3/index.json`, for example `dotnet tool install --global --configfile nuget.proxy.config dotnet-appcat`. The modernize CLI looks for AppCAT in `%LOCALAPPDATA%\Microsoft\VisualStudio\AppModernizationExtension\Tools`; install there with `--tool-path` so its automatic pre-assessment step succeeds.
 
 ## Clean up
 

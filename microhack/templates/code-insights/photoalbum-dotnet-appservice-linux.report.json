@@ -1,0 +1,319 @@
+{
+  "settings": {
+    "components": {
+      "code": true,
+      "binaries": false
+    },
+    "targetId": "AppService.Linux",
+    "targetDisplayName": "Azure App Service (Linux)"
+  },
+  "analysisStartTime": "2026-11-26T14:06:35.8519983Z",
+  "analysisEndTime": "2026-11-26T14:06:47.3733999Z",
+  "privacyMode": "Unrestricted",
+  "privacyModeHelpUrl": "https://go.microsoft.com/fwlink/?linkid=2271074",
+  "stats": {
+    "summary": {
+      "projects": 2,
+      "issues": 7,
+      "incidents": 10,
+      "effort": 24
+    },
+    "charts": {
+      "severity": {
+        "Mandatory": 1,
+        "Optional": 4,
+        "Potential": 5,
+        "Information": 0
+      },
+      "category": {
+        "Scale": 1,
+        "Configuration": 3,
+        "Connection": 1,
+        "Database": 1,
+        "Identity": 1,
+        "Security": 3
+      }
+    }
+  },
+  "projects": [
+    {
+      "path": "PhotoAlbum\\PhotoAlbum.csproj",
+      "startingProject": true,
+      "issues": 7,
+      "storyPoints": 24,
+      "properties": {
+        "appName": "PhotoAlbum",
+        "frameworks": [
+          "net9.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ]
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "11273157-46e3-4011-a92b-6fc45b11ae13",
+          "ruleId": "Scale.0001",
+          "projectPath": "PhotoAlbum\\PhotoAlbum.csproj",
+          "state": "Active",
+          "location": {
+            "kind": "File",
+            "path": "PhotoAlbum\\PhotoAlbum.csproj",
+            "snippet": "Found 36 files matching the rule:\r\n\r\nwwwroot\\css\\site.css\r\nwwwroot\\favicon.ico\r\nwwwroot\\js\\site.js\r\nwwwroot\\js\\upload.js\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css\r\nwwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css\r\nwwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js\r\nwwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js\r\nwwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js\r\nwwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js\r\nwwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js\r\nwwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js\r\nwwwroot\\lib\\jquery-validation-unobtrusive\\dist\\jquery.validate.unobtrusive.js\r\nwwwroot\\lib\\jquery-validation-unobtrusive\\dist\\jquery.validate.unobtrusive.min.js\r\nwwwroot\\lib\\jquery-validation\\dist\\additional-methods.js\r\nwwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js\r\nwwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js\r\nwwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js\r\nwwwroot\\lib\\jquery\\dist\\jquery.js\r\nwwwroot\\lib\\jquery\\dist\\jquery.min.js\r\nwwwroot\\lib\\jquery\\dist\\jquery.slim.js\r\nwwwroot\\lib\\jquery\\dist\\jquery.slim.min.js\r\n"
+          }
+        },
+        {
+          "incidentId": "99f8501c-72c7-45da-a0bd-f31eca1ee09b",
+          "ruleId": "Configuration.0003",
+          "projectPath": "PhotoAlbum\\PhotoAlbum.csproj",
+          "state": "Active",
+          "location": {
+            "kind": "File",
+            "path": "PhotoAlbum\\appsettings.json",
+            "snippet": "\u0022Admin\u0022: \u0022{\r\n  \u0022Username\u0022: \u0022admin\u0022\r\n}\u0022"
+          }
+        },
+        {
+          "incidentId": "c6c3a3b4-2aa4-476d-8c44-6d6d05821faa",
+          "ruleId": "Configuration.0003",
+          "projectPath": "PhotoAlbum\\PhotoAlbum.csproj",
+          "state": "Active",
+          "location": {
+            "kind": "File",
+            "path": "PhotoAlbum\\appsettings.json",
+            "snippet": "\u0022ConnectionStrings\u0022: \u0022{\r\n  \u0022DefaultConnection\u0022: \u0022Server=(localdb)\\\\mssqllocaldb;Database=PhotoAlbumDb;Trusted_Connection=true;MultipleActiveResultSets=true\u0022\r\n}\u0022"
+          }
+        },
+        {
+          "incidentId": "d366b649-ca53-4952-9f46-38b637039de4",
+          "ruleId": "Configuration.0003",
+          "projectPath": "PhotoAlbum\\PhotoAlbum.csproj",
+          "state": "Active",
+          "location": {
+            "kind": "File",
+            "path": "PhotoAlbum\\appsettings.json",
+            "snippet": "\u0022FileUpload\u0022: \u0022{\r\n  \u0022MaxFileSizeBytes\u0022: 10485760,\r\n  \u0022AllowedMimeTypes\u0022: [\r\n    \u0022image/jpeg\u0022,\r\n    \u0022image/png\u0022,\r\n    \u0022image/gif\u0022,\r\n    \u0022image/webp\u0022\r\n  ],\r\n  \u0022MaxFilesPerUpload\u0022: 10,\r\n  \u0022UploadPath\u0022: \u0022wwwroot/uploads\u0022\r\n}\u0022"
+          }
+        },
+        {
+          "incidentId": "67414305-6401-453e-98e0-838a5f929da5",
+          "ruleId": "Connection.0001",
+          "projectPath": "PhotoAlbum\\PhotoAlbum.csproj",
+          "state": "Active",
+          "location": {
+            "kind": "File",
+            "path": "PhotoAlbum\\appsettings.json",
+            "snippet": "\u0022DefaultConnection\u0022: \u0022Server=(localdb)\\mssqllocaldb;Database=PhotoAlbumDb;Trusted_Connection=true;MultipleActiveResultSets=true\u0022"
+          }
+        },
+        {
+          "incidentId": "2be9dccb-d55b-4898-bc6c-37543178757b",
+          "ruleId": "Database.0002",
+          "projectPath": "PhotoAlbum\\PhotoAlbum.csproj",
+          "state": "Active",
+          "location": {
+            "kind": "File",
+            "path": "PhotoAlbum\\Web.config",
+            "snippet": "\u003Cadd name=\u0022DefaultConnection\u0022 connectionString=\u0022Data Source=(localdb)\\\\mssqllocaldb;Database=PhotoAlbumDb;Trusted_Connection=true;MultipleActiveResultSets=true\u0022 /\u003E"
+          }
+        },
+        {
+          "incidentId": "349f639a-9b9f-4904-9da4-4350cb48d3a5",
+          "ruleId": "Identity.0002",
+          "projectPath": "PhotoAlbum\\PhotoAlbum.csproj",
+          "state": "Active",
+          "location": {
+            "kind": "File",
+            "path": "PhotoAlbum\\Web.config",
+            "snippet": "\u003Cadd name=\u0022DefaultConnection\u0022 connectionString=\u0022Data Source=(localdb)\\\\mssqllocaldb;Database=PhotoAlbumDb;Trusted_Connection=true;MultipleActiveResultSets=true\u0022 /\u003E"
+          }
+        },
+        {
+          "incidentId": "2d36d1d6-0600-41f6-8790-d401aef81384",
+          "ruleId": "Security.0002",
+          "projectPath": "PhotoAlbum\\PhotoAlbum.csproj",
+          "state": "Active",
+          "location": {
+            "kind": "File",
+            "path": "PhotoAlbum\\Web.config",
+            "snippet": "\u003CconnectionStrings\u003E\r\n  \u003Cadd name=\u0022DefaultConnection\u0022 connectionString=\u0022Data Source=(localdb)\\\\mssqllocaldb;Database=PhotoAlbumDb;Trusted_Connection=true;MultipleActiveResultSets=true\u0022 /\u003E\r\n\u003C/connectionStrings\u003E"
+          }
+        },
+        {
+          "incidentId": "32935640-0cba-4469-8a2c-0640ebec0fb5",
+          "ruleId": "Security.0003",
+          "projectPath": "PhotoAlbum\\PhotoAlbum.csproj",
+          "state": "Active",
+          "location": {
+            "kind": "File",
+            "path": "PhotoAlbum\\Pages\\Login.cshtml.cs",
+            "snippet": "ErrorMessage = \u0022Invalid username or password.\u0022;",
+            "label": "password",
+            "line": 55,
+            "column": 27
+          }
+        },
+        {
+          "incidentId": "63161708-34c4-45ad-b071-68a3dcc6c45a",
+          "ruleId": "Security.0003",
+          "projectPath": "PhotoAlbum\\PhotoAlbum.csproj",
+          "state": "Active",
+          "location": {
+            "kind": "File",
+            "path": "PhotoAlbum\\Pages\\Login.cshtml.cs",
+            "snippet": "var adminPassword = _configuration[\u0022Admin:Password\u0022];",
+            "label": "password",
+            "line": 42,
+            "column": 43
+          }
+        }
+      ]
+    },
+    {
+      "path": "PhotoAlbum.Tests\\PhotoAlbum.Tests.csproj",
+      "startingProject": true,
+      "issues": 0,
+      "storyPoints": 0,
+      "properties": {
+        "appName": "PhotoAlbum.Tests",
+        "frameworks": [
+          "net9.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ]
+      },
+      "ruleInstances": []
+    }
+  ],
+  "rules": {
+    "Scale.0001": {
+      "id": "Scale.0001",
+      "description": "Static content detected.\n\nYour current approach of serving static content directly might lead to increased costs, performance issues, maintenance challenges (requiring application redeployment for content changes), and security risks.\n\nConsider moving static content to Azure Blob Storage and adding Azure CDN.",
+      "label": "Static content detected",
+      "severity": "Optional",
+      "effort": 3,
+      "links": [
+        {
+          "title": "Azure Blob Storage",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2250574"
+        },
+        {
+          "title": "Azure CDN",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2250392"
+        }
+      ]
+    },
+    "Configuration.0003": {
+      "id": "Configuration.0003",
+      "description": "Local application configuration detected. Azure App Configuration can be used as a centralized, cloud-based service for application settings that are currently stored in local configuration files. Moving this configuration to Azure App Configuration can help you externalize settings from code and deployment artifacts, centralize management across environments, and enable dynamic refresh and controlled access to configuration data.",
+      "label": "Local application configuration detected",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "title": "What is Azure App Configuration?",
+          "url": "https://learn.microsoft.com/azure/azure-app-configuration/overview"
+        },
+        {
+          "title": "Configuration management with Azure App Configuration",
+          "url": "https://aka.ms/appconfig/configuration-management"
+        }
+      ]
+    },
+    "Connection.0001": {
+      "id": "Connection.0001",
+      "description": "Connection string detected. It may not be available when your app is migrated to Azure.\n\nReview and ensure it works from Azure. If you are connecting to a database, you might need to migrate the database to Azure. There are multiple ways to do it:\n    1. Migrate to Azure SQL Database for additional benefits (see the link below).\n    2. Consider Azure SQL Managed Instance if you need features that are not available in Azure SQL Database and you don\u2019t want to use a VM.\n    3. Migrate your database servers directly to SQL Server on Azure VMs.\n\nTo assess database migration effort, you can use Azure Migrate tool, see the link below.",
+      "label": "Connection string is detected",
+      "severity": "Potential",
+      "effort": 3,
+      "links": [
+        {
+          "title": "Migrate SQL Server database to Azure",
+          "url": "https://go.microsoft.com/fwlink/?LinkID=2251731"
+        },
+        {
+          "title": "Azure SQL Managed Instance",
+          "url": "https://go.microsoft.com/fwlink/?LinkID=2251613"
+        },
+        {
+          "title": "Azure Migrate",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2252410"
+        }
+      ]
+    },
+    "Database.0002": {
+      "id": "Database.0002",
+      "description": "SQL database connection detected.\n\nEnsure the database is available/reachable on Azure.\n\nIf it is not, there are multiple ways you can move your data to Azure:\n    1. Migrate to Azure SQL Database.\n    2. Consider Azure SQL Managed Instance if you need features that are not available in Azure SQL Database and you don\u2019t want to use a VM.\n    3. Migrate your database servers directly to SQL Server on Azure VMs.\n\nTo assess database migration effort, you can use Azure Migrate tool, see the link below.",
+      "label": "SQL database connection detected",
+      "severity": "Potential",
+      "effort": 3,
+      "links": [
+        {
+          "title": "Migrate SQL Server database to Azure",
+          "url": "https://go.microsoft.com/fwlink/?LinkID=2251731"
+        },
+        {
+          "title": "Azure SQL Managed Instance",
+          "url": "https://go.microsoft.com/fwlink/?LinkID=2251613"
+        },
+        {
+          "title": "Azure Migrate",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2252410"
+        }
+      ]
+    },
+    "Identity.0002": {
+      "id": "Identity.0002",
+      "description": "Your app is using windows authentication which is not supported on Azure App Service, Azure Container Apps and Azure Kubernetes Service.\n\nAzure App Service provides built-in authentication and authorization capabilities, so you can sign in users and access data by writing minimal or no code in your web app.\n\nFollow the link below for more information.\u0022",
+      "label": "Windows authentication detected",
+      "severity": "Mandatory",
+      "effort": 3,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?LinkID=2242883"
+        }
+      ]
+    },
+    "Security.0002": {
+      "id": "Security.0002",
+      "description": "Connection strings without configuration builders detected.  \n\n Keeping connection strings directly in the app is not the best practice and might introduce security risks, increased maintenance, scalability challenges or compliance standards (such as PCI DSS, GDPR, etc.). \n\n Instead, it is recommended to use configuration builders to get secrets from secure sources in Azure environment.",
+      "label": "Connection strings without configuration builders detected",
+      "severity": "Optional",
+      "effort": 3,
+      "links": [
+        {
+          "title": "Configuration builders",
+          "url": "https://go.microsoft.com/fwlink/?LinkID=2250915"
+        },
+        {
+          "title": "Storing application secrets",
+          "url": "https://go.microsoft.com/fwlink/?LinkID=2250916"
+        },
+        {
+          "title": "Centralized app configuration and security",
+          "url": "https://go.microsoft.com/fwlink/?LinkID=2250733"
+        }
+      ]
+    },
+    "Security.0003": {
+      "id": "Security.0003",
+      "description": "Hardcoded sensitive data detected.\n\nIf you are targeting Managed Instance on Azure App Service, externalize secrets to Key Vault/App Configuration; use managed identity instead of passwords or embedded connection strings.\n\nWhile if targeting other Azure compute services:\n\nAvoid placing sensitive data such as passwords, ids, tokens etc., directly in config files and code since it compromises the security of your application.\n\nUse Azure App Configuration or Azure KeyVault to store secrets.",
+      "label": "Hardcoded sensitive data detected",
+      "severity": "Optional",
+      "effort": 3,
+      "links": [
+        {
+          "title": "Centralized app configuration and security",
+          "url": "https://go.microsoft.com/fwlink/?LinkID=2250733"
+        }
+      ]
+    }
+  }
+}

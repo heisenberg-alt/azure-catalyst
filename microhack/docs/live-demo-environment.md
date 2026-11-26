@@ -86,21 +86,23 @@ Code insights attach a GitHub Copilot modernization or AppCAT code assessment re
    Expect `Distribution complete: m/n app(s) distributed`. Reports are pushed into the project automatically.
 5. Back in the portal, the **Code changes** column shows **Available**. Existing assessments are marked outdated; select **Recalculate**, then open **View details** to see Issues, Warnings, and Information with remediation guidance and effort estimates (Copilot effort is estimated at about 40% of manual effort).
 
-**ZIP route, ready to use.** `templates/code-insights/contoso-code-insights.zip` contains real reports generated on 2026-11-26 from the [Azure-Samples/PhotoAlbum](https://github.com/Azure-Samples/PhotoAlbum) ASP.NET sample:
+**ZIP route, ready to use.** `templates/code-insights/contoso-code-insights.zip` contains real reports generated on 2026-11-26 from the [Azure-Samples/PhotoAlbum](https://github.com/Azure-Samples/PhotoAlbum) ASP.NET sample and the [Azure-Samples/PhotoAlbum-Java](https://github.com/Azure-Samples/PhotoAlbum-Java) Spring Boot sample:
 
 | File in ZIP | Producer | Targets | Findings |
 |---|---|---|---|
 | `photoalbum-dotnet-copilot-modernization.report.json` | `modernize assess` (GitHub Copilot modernization CLI 1.0.95) | All (App Service Windows/Linux, AKS, Container Apps) | 7 issues, 10 incidents, 24 story points; 1 mandatory (Windows AD identity); recommends App Service (Linux) and a .NET 10 upgrade |
-| `photoalbum-dotnet-appservice-linux.report.json` | AppCAT .NET 1.0.1127 | App Service (Linux) | Same 7 issues, scoped to one target |
-| `photoalbum-dotnet-aks-linux.report.json` | AppCAT .NET 1.0.1127 | AKS (Linux) | Same 7 issues, scoped to one target |
+| `photoalbum-java-copilot-modernization.report.json` | `modernize assess` (GitHub Copilot modernization CLI 1.0.95) | App Service, AKS, Container Apps | 10 issues, 31 incidents, 196 story points; 13 mandatory across framework upgrade, database migration, local credentials, Jakarta and Spring migration |
+| `photoalbum-dotnet-appservice-linux.report.json` | AppCAT .NET 1.0.1127 | App Service (Linux) | Same 7 .NET issues, scoped to one target |
+| `photoalbum-dotnet-aks-linux.report.json` | AppCAT .NET 1.0.1127 | AKS (Linux) | Same 7 .NET issues, scoped to one target |
 
-Upload it with **Add code insights → GitHub Copilot modernization → Single code assessment with manual report upload → Upload a ZIP file**, then map the Copilot modernization report to **ContosoWebStore** and **ContosoIntranet** (the ASP.NET web apps), select **Add**, and **Recalculate** the application assessment. Rebuild the bundle after adding more `*.report.json` files with `python templates/code-insights/build-zip.py`.
+Upload it with **Add code insights → GitHub Copilot modernization → Single code assessment with manual report upload → Upload a ZIP file**, then map the .NET Copilot modernization report to **ContosoWebStore** and **ContosoIntranet** and the Java report to **ContosoCatalogApi** and **ContosoPhotoAlbum**, select **Add**, and **Recalculate** the application assessment. The contrast is the demo point: the .NET app is a modest replatform, while the Java app carries an order of magnitude more effort. Rebuild the bundle after adding more `*.report.json` files with `python templates/code-insights/build-zip.py`.
 
 Reproduce the reports (PowerShell):
 
 ```powershell
 # GitHub Copilot modernization CLI: multi-target report.json, markdown summary, wave plan
 modernize assess --source C:\azure-catalyst-samples\PhotoAlbum --output-path .\assessment-dotnet --format markdown
+modernize assess --source C:\azure-catalyst-samples\PhotoAlbum-Java --output-path .\assessment-java --format markdown
 # AppCAT .NET: one target per run
 appcat analyze .\PhotoAlbum.sln --source Solution --target AppService.Linux --serializer json --report .\report.json --code --binaries --privacyMode Unrestricted --non-interactive
 ```

@@ -48,16 +48,9 @@ These steps run in the portal. Portal labels are still transitioning from "Azure
    cd templates/inventory && python -c "import zipfile; z=zipfile.ZipFile('contoso-ai-import.zip','w',zipfile.ZIP_DEFLATED); [z.write(f) for f in ('contoso-servicenow.csv','contoso-webapps.csv','context.txt')]; z.close()"
    ```
 
-   Contents of `context.txt`:
+   The context file in the bundle tells the AI mapper that the web app rows must be linked to existing servers (matching `name`, `fqdn`, and `ip_address`, which are identical columns in both files), that `virtualization_platform` describes the server rather than a hypervisor host, and what units the numeric columns use. The column headers themselves carry units (`cpu_cores`, `memory_gb`, `storage_used_gb`, `total_disk_gb`).
 
-   ```text
-   contoso-servicenow.csv lists servers. The "name" column is the short hostname and "fqdn" is the fully qualified name.
-   "cpu_count" is the number of cores. "ram" is in GB. "disk_space" is storage in use in GB.
-   "virtual" false means a physical server. "hypervisor" n/a means none.
-   contoso-webapps.csv lists web apps. Match "host_server" to "name" in contoso-servicenow.csv.
-   "web_server" IIS means an ASP.NET web app on Windows; Apache Tomcat means a Java web app on Linux.
-   "u_application" in both files is the application grouping.
-   ```
+   **Expected review summary:** about 50 servers (shown as VMware VMs, Hyper-V VMs, and physical servers), 8 IIS and 10 Tomcat web applications, 18 records correlated, no missing CPU, memory, OS, or storage. If you instead see extra "Servers" with no CPU or memory, or "VMware Hosts: 1", the web app rows were not correlated or the platform column was read as a host. Either **Retry with new files** using the current bundle, or use **Review with Copilot** and say: *"The web app rows are not new servers. Link each to the existing server whose name, fqdn, and ip_address match. Remove the VMware host record; virtualization_platform describes the VM itself."*
 
 4. Review the proposal. Check that every web app row shows a host in the **Server** column, that RAM was read as GB, and that physical servers are not virtual. Fix via the review files or **Review with Copilot**.
 5. **Save to inventory**. Confirm in **All inventory** that servers = 50 and web apps = 18.

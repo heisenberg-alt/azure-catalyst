@@ -1,8 +1,8 @@
-contoso-servicenow.csv lists servers. The "name" column is the short hostname and "fqdn" is the fully qualified name.
-"cpu_count" is the number of cores. "ram" is in GB. "disk_space" is storage in use in GB.
-"virtual" false means a physical server. "hypervisor" n/a means none.
+There are two files. Every row in contoso-servicenow.csv is one server. Every row in contoso-webapps.csv is one web application hosted on a server that already exists in contoso-servicenow.csv.
+Do not create new servers from contoso-webapps.csv. Link each web app to its host server by matching "name" (short hostname), "fqdn", and "ip_address" in both files. These columns hold identical values in both files.
+In contoso-servicenow.csv: "cpu_cores" is the number of CPU cores. "memory_gb" is RAM in gigabytes. "storage_used_gb" is storage in use in gigabytes. "total_disk_gb" is total allocated disk capacity in gigabytes. "disk_count" is the number of disks. "os_name" and "os_version" are the operating system.
+"server_type" is Virtual or Physical. "virtualization_platform" describes the server itself: "VMware virtual machine" means a VM on VMware, "Hyper-V virtual machine" means a VM on Hyper-V, "Physical server" means bare metal. It does not list hypervisor hosts; do not create host records.
 "u_avg_cpu_pct" and "u_avg_mem_pct" are average CPU and memory utilization percentages.
-contoso-webapps.csv lists web apps. Match "host_server" to "name" in contoso-servicenow.csv (or "host_fqdn" to "fqdn").
-"web_server" IIS means an ASP.NET web app on Windows; Apache Tomcat means a Java web app on Linux. "framework" and "framework_version" describe the web app runtime.
-"u_application" in both files is the application grouping. "u_environment" is the environment tag. "u_business_criticality" is business criticality.
-Use contoso-servicenow.csv as the source of truth for server properties.
+In contoso-webapps.csv: "web_server" IIS 10.0 means an ASP.NET web app on Windows IIS; "Apache Tomcat 9.0" means a Java web app on Tomcat. "framework" and "framework_version" describe the web app runtime. "bindings" is the site URL and port. "app_pool_or_context" is the IIS application pool or Tomcat context path.
+"u_application" is the application grouping in both files. "u_environment" is the environment tag. "u_business_criticality" is business criticality.
+Use contoso-servicenow.csv as the source of truth for all server properties.

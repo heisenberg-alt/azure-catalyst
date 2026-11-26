@@ -184,28 +184,32 @@ def write_template_csv(servers: list[dict], out) -> None:
 
 
 SERVICENOW_HEADER = [
-    "name", "ip_address", "fqdn", "os", "os_version", "cpu_count", "ram",
-    "disk_space", "virtual", "hypervisor", "u_environment", "u_business_criticality",
-    "u_application", "u_tier", "u_avg_cpu_pct", "u_avg_mem_pct", "install_status", "location",
+    "name", "fqdn", "ip_address", "os_name", "os_version", "cpu_cores", "memory_gb",
+    "storage_used_gb", "total_disk_gb", "disk_count", "server_type", "virtualization_platform",
+    "boot_type", "u_environment", "u_business_criticality", "u_application", "u_tier",
+    "u_avg_cpu_pct", "u_avg_mem_pct", "install_status", "location",
 ]
 
 
 def write_servicenow_csv(servers: list[dict], out) -> None:
-    """CMDB-style export: different column names, RAM in GB, short hostnames, mixed vocab."""
+    """CMDB-style export with self-describing column names (units in the header) so the AI import maps them without guessing."""
     w = csv.writer(out, lineterminator="\n")
     w.writerow(SERVICENOW_HEADER)
     for s in servers:
+        total_disk = s["disk1"] + (s["disk2"] or 0)
+        platform = "Physical server" if s["physical"] else f"{s['hypervisor']} virtual machine"
         w.writerow([
-            s["name"].split(".")[0], s["ip"], s["name"], s["os_name"], s["os_ver"], s["cores"],
-            s["mem_mb"] // 1024, s["storage"], "false" if s["physical"] else "true",
-            s["hypervisor"] or "n/a", s["environment"], s["criticality"],
-            f"Contoso {s['app'].upper()}", s["tier"], s["cpu"], s["mem"], "Installed", "Contoso DC1",
+            s["name"].split(".")[0], s["name"], s["ip"], s["os_name"], s["os_ver"], s["cores"],
+            s["mem_mb"] // 1024, s["storage"], total_disk, 2 if s["disk2"] else 1,
+            "Physical" if s["physical"] else "Virtual", platform, s["boot"],
+            s["environment"], s["criticality"], f"Contoso {s['app'].upper()}", s["tier"],
+            s["cpu"], s["mem"], "Installed", "Contoso DC1",
         ])
 
 
 WEBAPP_HEADER = [
-    "web_app_name", "host_server", "host_fqdn", "web_server", "framework", "framework_version",
-    "runtime", "bindings", "physical_path", "app_pool_or_context", "parent_application",
+    "web_app_name", "name", "fqdn", "ip_address", "web_server", "framework", "framework_version",
+    "runtime", "bindings", "physical_path", "app_pool_or_context", "u_application",
     "u_environment", "u_business_criticality",
 ]
 
@@ -221,8 +225,9 @@ WEBAPP_CATALOG = {
 def write_webapps_csv(servers: list[dict], out) -> None:
     """CMDB-style web app export for the AI inventory-export import (preview).
 
-    One row per web app instance, linked to its host server by name. Intended to be uploaded
-    together with the ServiceNow-style server export so Azure Catalyst can link web apps to hosts.
+    One row per web app instance. The host server is identified by the same three columns used in
+    the server export (name, fqdn, ip_address) so the AI import correlates the records instead of
+    creating phantom servers. Upload together with the ServiceNow-style server export.
     """
     w = csv.writer(out, lineterminator="\n")
     w.writerow(WEBAPP_HEADER)
@@ -232,7 +237,7 @@ def write_webapps_csv(servers: list[dict], out) -> None:
             continue
         name, web_server, framework, fw_ver, runtime, binding, path, pool = entry
         w.writerow([
-            name, s["name"].split(".")[0], s["name"], web_server, framework, fw_ver, runtime,
+            name, s["name"].split(".")[0], s["name"], s["ip"], web_server, framework, fw_ver, runtime,
             binding, path, pool, f"Contoso {s['app'].upper()}", s["environment"], s["criticality"],
         ])
 
